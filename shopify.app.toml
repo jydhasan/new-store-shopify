@@ -2,7 +2,8 @@
 
 client_id = "8f3c82a1532b3cfd67988a04cedb2dd1"
 name = "new-store-app"
-application_url = "https://example.com"
+# application_url = "https://example.com"
+application_url = "https://new-store-shopify-production.up.railway.app"
 embedded = true
 
 [access_scopes]
@@ -45,8 +46,11 @@ api_version = "2026-07"
   topics = [ "app/scopes_update" ]
 
 [auth]
-redirect_urls = [ "https://example.com/api/auth" ]
+# redirect_urls = [ "https://example.com/api/auth" ]
+redirect_urls = [ 
+  "https://new-store-shopify-production.up.railway.app/auth/callback",
+  "https://new-store-shopify-production.up.railway.app/auth/shopify/callback"
+]
 
 [build]
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
