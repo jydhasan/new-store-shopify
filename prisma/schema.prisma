@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Order {
+  id              String   @id @default(cuid())
+  shop            String
+  shopifyOrderId  String
+  orderNumber     String
+  customerName    String
+  customerPhone   String
+  customerAddress String
+  city            String
+  area            String?
+  productName     String
+  quantity        Int      @default(1)
+  totalPrice      Float
+  advancePayment  Float    @default(0)
+  codAmount       Float
+  status          String   @default("pending")
+  // pending | confirmed | intransit | delivered | returned | cancelled
+  courierName     String?
+  courierTrackingId String?
+  courierStatus   String?
+  notes           String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model CourierSetting {
+  id          String  @id @default(cuid())
+  shop        String
+  courierName String
+  // steadfast | pathao | redx
+  apiKey      String?
+  apiSecret   String?
+  username    String?
+  password    String?
+  isActive    Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([shop, courierName])
+}
+
+model PaymentSetting {
+  id            String  @id @default(cuid())
+  shop          String
+  gateway       String
+  // bkash | nagad | sslcommerz | others
+  merchantNumber String?
+  appKey        String?
+  appSecret     String?
+  storeId       String?
+  storePassword String?
+  isActive      Boolean @default(false)
+  isSandbox     Boolean @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([shop, gateway])
+}
+
+model FormDesign {
+  id          String  @id @default(cuid())
+  shop        String  @unique
+  primaryColor String @default("#008060")
+  bgColor     String  @default("#ffffff")
+  buttonText  String  @default("Place Order")
+  formTitle   String  @default("Complete Your Order")
+  showQuantity Boolean @default(true)
+  showAddress  Boolean @default(true)
+  showCity     Boolean @default(true)
+  showArea     Boolean @default(true)
+  showNote     Boolean @default(false)
+  advancePaymentEnabled Boolean @default(false)
+  advanceAmount Float  @default(0)
+  advancePercent Float @default(0)
+  usePercent   Boolean @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
