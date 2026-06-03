@@ -1,6 +1,7 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
-client_id = "8f3c82a1532b3cfd67988a04cedb2dd1"
+# client_id = "8f3c82a1532b3cfd67988a04cedb2dd1"
+client_id = "edbcf2b3cd8af5855173c52442b70c09"
 name = "new-store-app"
 # application_url = "https://example.com"
 application_url = "https://new-store-shopify-production.up.railway.app"
